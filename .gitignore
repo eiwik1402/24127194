@@ -1,0 +1,11 @@
+# Dataset ảnh (tải từ Kaggle, xem README)
+data/**/*.jpg
+data/**/*.jpeg
+data/**/*.png
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
