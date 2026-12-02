@@ -1,1 +1,26 @@
-# Thư viện hỗ trợ,...
+# Python 3.12
+# Thư viện dùng trong các notebook của book (phiên bản đã kiểm tra chạy sạch)
+
+# Xử lý dữ liệu & thống kê
+numpy==2.3.4
+pandas==2.3.3
+scipy==1.16.3
+
+# Trực quan hóa
+matplotlib==3.10.7
+seaborn==0.13.2
+missingno==0.5.2
+
+# Học máy & tiền xử lý
+scikit-learn==1.7.2
+imbalanced-learn==0.14.0
+
+# Ảnh
+opencv-python-headless==5.1.0.95
+pillow==11.2.1
+
+# Chạy notebook
+jupyter==1.1.1
+ipykernel==7.0.1
+nbconvert==7.17.1
+nbformat==5.11.1
