@@ -5,10 +5,10 @@
     "val": 1021,
     "test": 1276
   },
-  "best_size": 128,
-  "best_space": "LAB",
-  "best_norm": "Z-score theo kênh",
-  "aug_copies": 2,
+  "best_size": 32,
+  "best_space": "RGB",
+  "best_norm": "MinMax[0,1]",
+  "aug_copies": 0,
   "train_channel_mean_0_255": [
     131.626,
     133.932,
@@ -19,10 +19,16 @@
     60.71,
     69.703
   ],
+  "choice_significant": {
+    "size": false,
+    "space": false,
+    "norm": false,
+    "aug": false
+  },
   "pca_components_needed": {
-    "90%": 164,
-    "95%": 456,
-    "99%": 1435
+    "90%": 175,
+    "95%": 518,
+    "99%": 1783
   },
   "test_results": {
     "Baseline (32px, RGB, MinMax, không aug)": {
@@ -32,10 +38,10 @@
       "kNN_F1": 0.3877
     },
     "Pipeline cuối": {
-      "LR_acc": 0.5321,
-      "LR_F1": 0.5143,
-      "kNN_acc": 0.46,
-      "kNN_F1": 0.4282
+      "LR_acc": 0.5118,
+      "LR_F1": 0.4952,
+      "kNN_acc": 0.4279,
+      "kNN_F1": 0.3877
     }
   }
 }
