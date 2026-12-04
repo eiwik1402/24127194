@@ -1,0 +1,28 @@
+# Cấu hình Jupyter Book 2 (mystmd). Build: `cd book && jupyter-book build --html`
+version: 1
+project:
+  title: Tiền xử lý dữ liệu – CrimeCast & Weather
+  description: Đồ án Tiền xử lý dữ liệu (CSC14004) – EDA, pipeline tiền xử lý và đánh giá định lượng cho dữ liệu bảng và dữ liệu ảnh.
+  authors:
+    - name:
+        literal: Hoàng Trung Kiên
+  github: https://github.com/eiwik1402/preprocessing
+
+  license: CC-BY-4.0
+  # Hiển thị output đã lưu trong notebook, không chạy lại khi build
+  # (ảnh 627 MB và token Kaggle không có trên máy build).
+  toc:
+    - file: index.md
+    - title: Phần (a) – Dữ liệu bảng
+      children:
+        - file: 01_EDA_tabular.ipynb
+        - file: 02_preprocessing_tabular.ipynb
+    - title: Phần (b) – Dữ liệu ảnh
+      children:
+        - file: 03_EDA_image.ipynb
+        - file: 04_preprocessing_image.ipynb
+    - file: report.md
+site:
+  template: book-theme
+  options:
+    folders: true

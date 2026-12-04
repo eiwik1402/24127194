@@ -1,0 +1,45 @@
+# Build Jupyter Book từ thư mục book/ và xuất bản lên GitHub Pages mỗi khi push lên main.
+# Notebook KHÔNG được chạy lại ở đây: book hiển thị output đã lưu sẵn trong các file .ipynb.
+name: Deploy book to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Cài Jupyter Book
+        run: pip install "jupyter-book==2.2.0"
+      - name: Build HTML
+        working-directory: book
+        env:
+          BASE_URL: /${{ github.event.repository.name }}
+        run: jupyter-book build --html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: book/_build/html
+      - id: deployment
+        uses: actions/deploy-pages@v4
