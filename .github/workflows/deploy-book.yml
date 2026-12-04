@@ -29,7 +29,7 @@ jobs:
           python-version: '3.12'
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - name: Cài Jupyter Book
         run: pip install "jupyter-book==2.2.0"
       - name: Build HTML

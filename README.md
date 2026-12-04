@@ -113,7 +113,7 @@ Cũng có thể mở từng notebook bằng Jupyter và chọn *Run All*. Mọi 
 
 ## 5. Build và xuất bản book
 
-Book dùng **Jupyter Book 2** (cần Node.js ≥ 18, đã có trong `requirements.txt`). Khi build, notebook **không** chạy lại: book hiển thị output đã lưu trong các file `.ipynb`, nên cần chạy notebook (mục 4) và lưu lại trước khi build.
+Book dùng **Jupyter Book 2** (cần Node.js ≥ 22, đã có trong `requirements.txt`). Khi build, notebook **không** chạy lại: book hiển thị output đã lưu trong các file `.ipynb`, nên cần chạy notebook (mục 4) và lưu lại trước khi build.
 
 Xem trước trên máy:
 
