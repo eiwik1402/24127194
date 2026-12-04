@@ -1,0 +1,45 @@
+{
+  "best_imputer": "kNN (k=10)",
+  "imputation_NRMSE": {
+    "kNN (k=10)": 0.8957,
+    "kNN (k=5)": 0.9254,
+    "MICE": 0.9378,
+    "kNN (k=3)": 0.9613,
+    "Mean": 1.0233,
+    "Median": 1.0419,
+    "Mode": 1.1422
+  },
+  "outlier_rates": {
+    "IQR": 0.2162,
+    "Z-score": 0.0346,
+    "IForest c=0.01": 0.01,
+    "IForest c=0.05": 0.05,
+    "IForest c=0.1": 0.1,
+    "LOF k=10": 0.0056,
+    "LOF k=20": 0.0059,
+    "LOF k=50": 0.0038,
+    "DBSCAN": 0.0646
+  },
+  "best_encoder": "Ordinal",
+  "encoding_CV_F1": {
+    "One-Hot": 0.6599,
+    "Ordinal": 0.6799,
+    "Target(CV)": 0.6423,
+    "Binary": 0.666,
+    "Frequency": 0.6777
+  },
+  "feature_selection_best": {
+    "method": "ANOVA+χ²",
+    "k": 50.0,
+    "F1_mean": 0.6972402734984213,
+    "F1_std": 0.028244310462947453
+  },
+  "n_selected_features": 50,
+  "imbalance_F1_macro": {
+    "Không resample": 0.6321,
+    "class_weight=balanced": 0.6905,
+    "RUS": 0.5927,
+    "SMOTE": 0.6885,
+    "ADASYN": 0.6775
+  }
+}
