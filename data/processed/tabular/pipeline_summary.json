@@ -25,14 +25,14 @@
     "One-Hot": 0.6599,
     "Ordinal": 0.6799,
     "Target(CV)": 0.6423,
-    "Binary": 0.666,
+    "Binary": 0.6657,
     "Frequency": 0.6777
   },
   "feature_selection_best": {
     "method": "ANOVA+χ²",
     "k": 50.0,
-    "F1_mean": 0.6972402734984213,
-    "F1_std": 0.028244310462947453
+    "F1_mean": 0.6992929432866913,
+    "F1_std": 0.024033974190745672
   },
   "n_selected_features": 50,
   "imbalance_F1_macro": {
