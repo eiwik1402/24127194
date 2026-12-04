@@ -9,3 +9,10 @@ __pycache__/
 .ipynb_checkpoints/
 .venv/
 venv/
+
+# Dữ liệu sinh ra, tái tạo được bằng notebook (vượt 100 MB)
+data/**/*.npz
+data/raw/_download/
+
+# Output build book
+book/_build/

@@ -1,6 +1,12 @@
 # preprocessing
 Đồ án cá nhân - Khai thác dữ liệu và ứng dụng - CSC14004
 
+| | |
+|---|---|
+| **Sinh viên** | `<Họ và tên>` |
+| **MSSV** | `<MSSV>` |
+| **Book đã xuất bản** | https://eiwik1402.github.io/preprocessing/ |
+
 Phân tích khám phá (EDA) và tiền xử lý cho hai tập dữ liệu: một tập dữ liệu bảng (CrimeCast) và một tập dữ liệu ảnh (Weather Dataset).
 
 ## 1. Nguồn dữ liệu
@@ -45,13 +51,16 @@ data/raw/images/
 preprocessing/
 ├── README.md
 ├── requirements.txt
+├── .github/workflows/deploy-book.yml   # Tự build và xuất bản book lên GitHub Pages
 ├── book/
 │   ├── 01_EDA_tabular.ipynb            # EDA dữ liệu bảng
 │   ├── 02_preprocessing_tabular.ipynb  # Tiền xử lý dữ liệu bảng
 │   ├── 03_EDA_image.ipynb              # EDA dữ liệu ảnh (tự tải ảnh nếu thiếu)
 │   ├── 04_preprocessing_image.ipynb    # Tiền xử lý dữ liệu ảnh
+│   ├── index.md                        # Trang mở đầu của book
 │   ├── report.md                       # Báo cáo phân tích, so sánh, thảo luận
-│   └── figures/
+│   ├── myst.yml                        # Cấu hình Jupyter Book (mục lục, theme)
+│   └── results/
 │       ├── tabular/                    # Hình sinh từ notebook 01, 02
 │       └── image/                      # Hình sinh từ notebook 03, 04
 └── data/
@@ -93,20 +102,40 @@ Cũng có thể mở từng notebook bằng Jupyter và chọn *Run All*. Mọi 
 
 | # | Notebook | Đầu vào | Đầu ra |
 |---|---|---|---|
-| 1 | `01_EDA_tabular` | `data/raw/tabular/CrimeCast.csv` | `book/figures/tabular/` |
+| 1 | `01_EDA_tabular` | `data/raw/tabular/CrimeCast.csv` | `book/results/tabular/` |
 | 2 | `02_preprocessing_tabular` | `data/raw/tabular/CrimeCast.csv` | `data/processed/tabular/*.csv`, `pipeline_summary.json` |
-| 3 | `03_EDA_image` | `data/raw/images/` (tự tải nếu thiếu) | `data/processed/images/image_stats.csv`, `duplicates_to_remove.csv`, `book/figures/image/` |
+| 3 | `03_EDA_image` | `data/raw/images/` (tự tải nếu thiếu) | `data/processed/images/image_stats.csv`, `duplicates_to_remove.csv`, `book/results/image/` |
 | 4 | `04_preprocessing_image` | ảnh gốc + 2 file CSV của notebook 03 | `data/processed/images/weather_128.npz`, `pipeline_summary.json` |
 
 **Ghi chú:**
 - Notebook 04 tạo file `data/processed/images/cache_rgb128.npz` để các lần chạy sau nhanh hơn. Xóa file này nếu muốn đọc lại ảnh từ đầu.
 - Các file `.npz` không đưa lên git vì vượt giới hạn 100 MB của GitHub. Chạy lại notebook là tạo lại được.
 
-## 5. Báo cáo
+## 5. Build và xuất bản book
 
-Báo cáo phân tích nằm ở [`book/report.md`](book/report.md), gồm 4 chương:
+Book dùng **Jupyter Book 2** (cần Node.js ≥ 18, đã có trong `requirements.txt`). Khi build, notebook **không** chạy lại: book hiển thị output đã lưu trong các file `.ipynb`, nên cần chạy notebook (mục 4) và lưu lại trước khi build.
 
-1. EDA
-2. Tiền xử lý dữ liệu bảng
-3. Tiền xử lý dữ liệu ảnh
-4. Thảo luận
+Xem trước trên máy:
+
+```bash
+cd book
+jupyter-book start          # mở http://localhost:3000
+```
+
+Build ra HTML tĩnh (kết quả ở `book/_build/html/`):
+
+```bash
+cd book
+jupyter-book build --html
+```
+
+**Xuất bản:** workflow `.github/workflows/deploy-book.yml` tự build và đưa book lên GitHub Pages mỗi khi push lên nhánh `main`. Chỉ cần bật một lần: *Settings → Pages → Build and deployment → Source: **GitHub Actions***.
+
+## 6. Báo cáo
+
+Báo cáo nằm ở [`book/report.md`](book/report.md), gồm 2 chương:
+
+1. **Phân tích so sánh:** bảng số liệu và biểu đồ đặt các kỹ thuật cạnh nhau, cho từng bước tiền xử lý của hai tập dữ liệu.
+2. **Thảo luận:** các kết luận xuyên suốt, gồm cỡ hiệu ứng và p-value, tương tác giữa tiền xử lý và mô hình, hạn chế.
+
+Lý thuyết, cài đặt và nhận xét chi tiết cho từng kỹ thuật nằm trong các notebook.

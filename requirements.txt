@@ -1,5 +1,6 @@
 # Python 3.12
-# Thư viện dùng trong các notebook của book (phiên bản đã kiểm tra chạy sạch)
+# Phiên bản đã kiểm tra chạy sạch toàn bộ notebook trong book/.
+# Chỉ dùng các thư viện được đề cho phép.
 
 # Xử lý dữ liệu & thống kê
 numpy==2.3.4
@@ -15,12 +16,18 @@ missingno==0.5.2
 scikit-learn==1.7.2
 imbalanced-learn==0.14.0
 
-# Ảnh
+# Ảnh (opencv-python bản headless: cùng API, không kèm GUI)
 opencv-python-headless==5.1.0.95
 pillow==11.2.1
+
+# Tải dữ liệu
+kaggle==2.2.4
 
 # Chạy notebook
 jupyter==1.1.1
 ipykernel==7.0.1
 nbconvert==7.17.1
 nbformat==5.11.1
+
+# Build book (cần Node.js >= 18)
+jupyter-book==2.2.0
