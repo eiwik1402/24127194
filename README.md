@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Họ và tên** | Hoàng Trung Kiên |
-| **MSSV** | `<MSSV>` |
+| **MSSV** | 24127194 |
 ## Tổng quan
 
 Đồ án cá nhân môn **Khai thác dữ liệu và ứng dụng (CSC14004)**. Đồ án gồm phân tích khám phá (EDA), thiết kế pipeline tiền xử lý và đánh giá định lượng tác động của từng kỹ thuật trên hai loại dữ liệu:
