@@ -1,6 +1,12 @@
-# Tiền xử lý dữ liệu – CrimeCast & Weather
+# Tiền xử lý dữ liệu – CrimeCast & Weather recognition
 
-## 1. Tổng quan
+## Thông tin sinh viên
+
+| | |
+|---|---|
+| **Họ và tên** | Hoàng Trung Kiên |
+| **MSSV** | `<MSSV>` |
+## Tổng quan
 
 Đồ án cá nhân môn **Khai thác dữ liệu và ứng dụng (CSC14004)**. Đồ án gồm phân tích khám phá (EDA), thiết kế pipeline tiền xử lý và đánh giá định lượng tác động của từng kỹ thuật trên hai loại dữ liệu:
 
@@ -17,28 +23,21 @@ Toàn bộ nội dung được trình bày dưới dạng **Jupyter Book**: http
 | `book/results/` | Hình do các notebook sinh ra |
 | `data/processed/` | Dữ liệu sau tiền xử lý và tóm tắt pipeline (`pipeline_summary.json`) |
 
-## 2. Thông tin sinh viên
+## Mô tả dữ liệu
 
-| | |
-|---|---|
-| **Họ và tên** | Hoàng Trung Kiên |
-| **MSSV** | `<MSSV>` |
-
-## 3. Mô tả dữ liệu
-
-### 3.1. CrimeCast (dữ liệu bảng)
+### CrimeCast (dữ liệu bảng)
 
 - **20000 bản ghi, 22 thuộc tính** mô tả các vụ phạm tội ở Los Angeles (9 số, 13 phân loại/chuỗi).
 - **Nhãn:** `Crime_Category`, 6 lớp, mất cân bằng mạnh (lớp lớn nhất / nhỏ nhất ≈ 65).
 - **Nhóm thuộc tính:** thời gian (`Date_Reported`, `Date_Occurred`, `Time_Occurred`), vị trí (`Latitude`, `Longitude`, `Area_ID`, `Reporting_District_no`, …), nạn nhân (`Victim_Age`, `Victim_Sex`, `Victim_Descent`), vụ việc (`Modus_Operandi`, `Premise_Code`, `Weapon_Used_Code`, `Status`, …).
 - Nhiều cột thiếu trên 5%, ví dụ `Cross_Street` 82.8%, `Weapon_Used_Code` 63.3%, `Modus_Operandi` 13.7%.
 
-### 3.2. Weather Dataset (dữ liệu ảnh)
+### Weather Dataset (dữ liệu ảnh)
 
 - **6862 ảnh, 11 lớp:** `dew`, `fogsmog`, `frost`, `glaze`, `hail`, `lightning`, `rain`, `rainbow`, `rime`, `sandstorm`, `snow` (imbalance ratio = 5).
 - Kích thước (117×91 đến 4863×3174) và chế độ màu (RGB, L, RGBA, P) không đồng nhất; 7.02% ảnh trùng hoặc gần trùng (loại bằng pHash, còn 6380 ảnh).
 
-## 4. Link dữ liệu
+## Link dữ liệu
 
 | Tập dữ liệu | Nguồn | Vị trí trong repo |
 |---|---|---|
@@ -47,9 +46,9 @@ Toàn bộ nội dung được trình bày dưới dạng **Jupyter Book**: http
 
 Ảnh được notebook 03 **tự tải** qua Kaggle API nếu chưa có. Cần API token: Kaggle → Settings → *Create New Token*, đặt `kaggle.json` vào `~/.kaggle/` (Windows: `C:\Users\<tên>\.kaggle\`), hoặc đặt biến môi trường `KAGGLE_USERNAME`, `KAGGLE_KEY`. Cũng có thể tải thủ công từ link trên rồi giải nén vào `data/raw/images/`.
 
-## 5. Hướng dẫn chạy và build
+## Hướng dẫn chạy và build
 
-### 5.1. Cài đặt môi trường
+### Cài đặt môi trường
 
 Yêu cầu Python 3.12 và Node.js ≥ 22 (cho Jupyter Book).
 
@@ -59,7 +58,7 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-### 5.2. Chạy notebook
+### Chạy notebook
 
 Chạy **theo thứ tự** từ thư mục `book/` (notebook sau dùng output của notebook trước):
 
