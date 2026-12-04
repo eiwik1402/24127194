@@ -1,4 +1,4 @@
-# Báo cáo: phân tích so sánh và thảo luận
+# Báo cáo: Phân tích so sánh và Thảo luận
 
 Chi tiết cài đặt, kiểm định và nhận xét từng bước nằm trong 4 notebook. Báo cáo này chỉ đặt các kỹ thuật **cạnh nhau** để so sánh, rồi thảo luận các kết luận xuyên suốt. Mọi con số lấy từ output của notebook (tên biến trong ngoặc `...`); mức ý nghĩa $\alpha = 0.05$.
 
@@ -32,6 +32,17 @@ Chi tiết cài đặt, kiểm định và nhận xét từng bước nằm tron
 - k-NN thắng nhờ tọa độ (RMSE Lon −41% so với Mean); MICE chỉ hơn ở các cột gần như không dự đoán được (NRMSE ≈ 1).
 - KS giá trị điền vs thật (`Victim_Age`): kNN(10) p = 6.5e-31 ≫ Median p = 2.7e-95 → k-NN méo phân phối ít nhất. **Chọn kNN (k = 10).**
 
+**Thảo luận.**
+
+| Quan sát | Bằng chứng | Giải thích / hệ quả |
+|---|---|---|
+| Mean/Median/Mode chỉ là mức nền | NRMSE ≈ 1.02 / 1.04 / 1.14 | Không dùng thông tin từ cột khác; Mode vô nghĩa với biến liên tục |
+| k-NN tốt nhất ở tọa độ | RMSE Lat −30%, Lon −41% | `Area_ID` giải thích ~98% phương sai tọa độ (notebook 01, mục 2) |
+| $k$ lớn ổn định hơn | NRMSE 0.961 → 0.896; std 0.014 → 0.009 | Dữ liệu nhiễu: giảm phương sai lợi hơn tăng chệch |
+| MICE thắng 3/5 cột nhưng thua tổng | lợi ≤ 1% so với Mean | Quan hệ mã khu vực – vị trí là phi tuyến |
+| Giờ và độ trễ không dự đoán được | NRMSE ≈ 1 mọi phương pháp | Giới hạn của dữ liệu, không phải thuật toán |
+| Mọi phương pháp "co" phân phối | KS bác bỏ; p(kNN) ≫ p(Median) | k-NN méo ít nhất; Median tạo gai tại trung vị |
+
 #### Phát hiện ngoại lai (6 thuộc tính số, train)
 
 | Phương pháp | Tỉ lệ | # cột KS bác bỏ sau khi loại (/6) | Tỉ lệ ở Fraud | χ² ngoại lai ⟂ lớp |
@@ -45,6 +56,16 @@ Chi tiết cài đặt, kiểm định và nhận xét từng bước nằm tron
 ![Tỉ lệ phát hiện và Jaccard giữa các phương pháp](results/tabular/outlier_rates_jaccard.png)
 
 - Càng gắn cờ nhiều, phân phối càng méo; ngoại lai phụ thuộc mạnh vào lớp → **không xóa dòng**, thêm cờ `is_outlier` = IForest(0.05) ∪ LOF(20) (train 5.27%, test 5.32%).
+
+**Thảo luận.**
+
+| Phương pháp | Tỉ lệ gắn cờ | Nhận định |
+|---|---|---|
+| IQR | 21.6% | Gọi nhầm đuôi phải *tự nhiên* của `report_delay_days` là ngoại lai |
+| Z-score | 3.5% | Bị *masking*: cực trị làm σ phình to |
+| Isolation Forest | = `contamination` | Tỉ lệ là siêu tham số; c = 0.01 không đổi phân phối, c = 0.1 đổi cả 6 cột |
+| LOF | < 0.6% | Bắt điểm lạc *cục bộ* (giữa các cụm), Jaccard thấp với nhóm khác |
+| DBSCAN | 6.5% | Chồng với IForest/IQR; rất nhạy với eps |
 
 #### Chuẩn hóa
 
@@ -61,35 +82,71 @@ Chi tiết cài đặt, kiểm định và nhận xét từng bước nằm tron
 
 - Bốn scaler affine cho p Levene giữa lớp **giống hệt dữ liệu thô** và không đổi độ lệch; chỉ Quantile thay đổi hình dạng. **Chọn RobustScaler** (dữ liệu không chuẩn, giữ ngoại lai).
 
+**Thảo luận.**
+
+| Phương pháp | Phương sai giữa thuộc tính | Levene giữa các lớp | Hình dạng phân phối |
+|---|---|---|---|
+| Dữ liệu thô | chênh $1.4\times10^7$ lần | bác bỏ | gốc |
+| Min-Max / Robust | chênh 3.5–3.7 lần | **giống hệt dữ liệu thô** | giữ nguyên |
+| Z-score | = 1 (W nhỏ nhất) | **giống hệt dữ liệu thô** | giữ nguyên |
+| Quantile-normal | chênh 9.2 lần (W = 4992) | thay đổi: `Longitude` p = 0.138, `Victim_Age` tệ hơn | đồng nhất nhưng tạo "bậc" ở cột rời rạc |
+
+**Điểm chính:** phép biến đổi affine không sửa được dị phương sai giữa các lớp; đây là bản chất dữ liệu.
+
 #### Mã hóa biến phân loại
 
 | Encoder | # đặc trưng | VIF max | # VIF > 10 | **CV F1-macro** |
 |---|---|---|---|---|
 | **Ordinal** | 38 | **8.9** | **1** | **0.680 ± 0.023** |
 | Frequency | 38 | 36.5 | 2 | 0.678 ± 0.028 |
-| Binary | 98 | 924 | 9 | 0.666 ± 0.018 |
+| Binary | 83 | 923 | 4 | 0.666 ± 0.020 |
 | One-Hot | 220 | 946 | 9 | 0.660 ± 0.022 |
 | Target (cross-fit) | 73 | 6.6e9 | 40 | 0.642 ± 0.016 |
 | *Target (naive, rò rỉ)* | – | – | – | *0.459 vs 0.415 cross-fit (tập con)* |
 
 - Chênh F1 giữa Ordinal/Frequency/Binary/One-Hot ≤ 0.02 ≈ 1 std CV; Target thua rõ và gây đa cộng tuyến cực lớn. **Chọn Ordinal.**
 
-#### Lựa chọn đặc trưng (CV F1-macro theo số đặc trưng k)
+**Thảo luận.**
+
+| Encoder | F1 (so với Ordinal) | Đa cộng tuyến | Ghi chú |
+|---|---|---|---|
+| Ordinal | tốt nhất | VIF max 8.9 | Cây không bị ảnh hưởng bởi thứ tự giả |
+| Frequency, Binary, One-Hot | chênh ≤ 0.020 (≈ 1 std CV) | One-Hot: Lat VIF 32, Lon 20; `Victim_Sex_U` ≡ `Victim_Descent_U` (VIF ≈ 930) | One-Hot cần 189 PC cho 95% phương sai |
+| Target (cross-fit) | −0.038 | VIF tới $6.6\times10^9$ (6 cột xác suất tổng = 1) | Nhiễu cross-fit + smoothing mất tín hiệu mức hiếm |
+| Target (naive) | +0.044 so với cross-fit | – | **Leakage**: phần chênh là lạc quan giả → encoder phải nằm trong `Pipeline` |
+
+#### Lựa chọn đặc trưng (CV F1-macro theo số đặc trưng k, xếp hạng lại trong từng fold)
 
 | k | ANOVA+χ² | MI | RF | GB |
 |---|---|---|---|---|
-| 10 | 0.431 | **0.571** | 0.532 | 0.550 |
-| 20 | 0.580 | 0.653 | 0.648 | **0.683** |
-| 50 | **0.697** | 0.674 | 0.667 | 0.677 |
-| 220 (tất cả) | 0.660 | 0.664 | 0.669 | 0.677 |
+| 10 | 0.486 | **0.570** | 0.530 | 0.556 |
+| 20 | 0.608 | 0.652 | 0.643 | **0.685** |
+| 50 | **0.699 ± 0.024** | 0.679 | 0.662 | 0.680 |
+| 220 (tất cả) | 0.669 | 0.667 | 0.677 | 0.670 |
+
+Xếp hạng chỉ dùng phần train của mỗi fold nên không rò rỉ. So với cách xếp hạng một lần trên toàn tập rồi mới CV, chênh lệch trung bình là −0.001; lớn nhất là +0.042 (ANOVA+χ², k = 20). Như vậy kết luận không đổi.
 
 RFECV: 176 đặc trưng, F1 = 0.669. PCA + RF: tốt nhất 0.531 (k = 10).
 
 ![F1 theo số đặc trưng và RFECV](results/tabular/fs_f1_vs_k.png)
 
-- **Chọn top-50 ANOVA+χ²** (+0.037 so với dùng tất cả). GB tốt nhất khi cần tập gọn (k = 20).
+- **Chọn top-50 ANOVA+χ²** (+0.030 so với dùng tất cả). GB tốt nhất khi cần tập gọn (k = 20).
 
-#### [Nâng cao] Mất cân bằng lớp (test 4000 dòng, chưa tái cân bằng)
+**Thảo luận.**
+
+| Phương pháp | F1 tốt nhất | Nhận định |
+|---|---|---|
+| ANOVA + χ² | **0.699** (k = 50) | Kém ở k ≤ 20 do gộp p-value hai thang khác nhau |
+| GB importance | 0.685 (k = 20) | Hiệu quả nhất ở k nhỏ |
+| RF importance | tốt ở k = 5 | Thiên lệch về biến liên tục (Gini) |
+| MI | – | Đồng thuận với χ²: `has_weapon`, `Weapon_Used_Code_400`, mã MO |
+| RFECV | 0.669 (176 đặc trưng) | Đường cong phẳng, điểm tối ưu không ổn định, tốn kém |
+| PCA | 0.531 (k = 10) | Tối đa phương sai, không phải khả năng phân lớp |
+| Toàn bộ 220 đặc trưng | 0.669–0.677 | ~170 cột one-hot hiếm gây nhiễu |
+
+**Điểm chính:** với n = 16000, p-value không phân biệt được đặc trưng mạnh/yếu; `time_cos` (F = 59) ≫ `time_sin` (F = 6.8) – tội phạm khác nhau theo ngày/đêm. Silhouette 2D âm (t-SNE −0.09, PCA −0.17): các lớp chồng lấp.
+
+#### Mất cân bằng lớp (test 4000 dòng, chưa tái cân bằng)
 
 | Phương pháp | Precision | Recall | **F1-macro** | AUC | Recall `Other Crimes` |
 |---|---|---|---|---|---|
@@ -101,9 +158,23 @@ RFECV: 176 đặc trưng, F1 = 0.669. PCA + RF: tốt nhất 0.531 (k = 10).
 
 ![Chỉ số macro và recall theo lớp](results/tabular/imbalance_metrics.png)
 
+**Thảo luận.**
+
+| Chiến lược | F1-macro | Ưu điểm | Nhược điểm |
+|---|---|---|---|
+| Không resample | thấp | AUC cao nhất | Recall Other Crimes 0.028, Crimes against Persons 0.31 |
+| RUS | 0.59 | Recall lớp hiếm cao nhất (0.78; 0.58) | Bỏ 98% Property Crimes, precision-macro 0.57 |
+| SMOTE | 0.689 | +0.05–0.06 so với không resample | Sinh mẫu nhân tạo |
+| ADASYN | < SMOTE | – | Sinh mẫu ở vùng chồng lấp → nhiễu |
+| **class_weight** | **0.691** | Không thêm nhiễu, không bỏ dữ liệu | Chênh SMOTE rất nhỏ |
+
+- AUC gần như không đổi (0.950–0.971): resampling dịch *ngưỡng*, không cải thiện xếp hạng → phải báo cáo cả precision/recall/F1.
+- Khi còn `Part 1-2`, `Status`: F1 = 0.783; giảm ~0.09 là phần đến từ rò rỉ.
+- **Không resample trước khi chia tập**: (1) mẫu SMOTE rò sang test; (2) test phải giữ phân phối thực; (3) RUS làm test mất lớp đa số. → Resampler đặt trong `imblearn.Pipeline`.
+
 ### 1.2. Dữ liệu ảnh – Weather
 
-#### Kích thước ảnh
+#### Kích thước ảnh (một lần chia val)
 
 | Kích thước | SSIM | PSNR (dB) | LR F1 | kNN F1 | Thời gian (s) |
 |---|---|---|---|---|---|
@@ -116,7 +187,15 @@ RFECV: 176 đặc trưng, F1 = 0.669. PCA + RF: tốt nhất 0.531 (k = 10).
 
 - SSIM tăng 0.57 → 0.91 nhưng F1 chỉ dao động 0.501–0.509 (sai số val ≈ ±0.016).
 
-#### Không gian màu
+**Thảo luận.**
+
+| Quan sát | Bằng chứng | Giải thích / hệ quả |
+|---|---|---|
+| Mất thông tin tăng đều khi thu nhỏ | SSIM 0.57 → 0.91; PSNR +2 dB/bậc | Chưa bão hòa ở 128 px |
+| Lớp kết cấu mất nhiều nhất | SSIM@32: `frost` 0.39, `glaze` 0.47 vs `fogsmog` 0.88 | Thông tin nằm ở kết cấu tinh |
+| SSIM giảm nhưng F1 không đổi | F1 LR 0.501–0.509 (sai số ≈ 0.016) | PCA-100 + LR chỉ dùng tần số thấp; CNN sẽ cần ảnh lớn |
+
+#### Không gian màu (một lần chia val)
 
 | Không gian | EV(50) | LR F1 | kNN F1 |
 |---|---|---|---|
@@ -128,7 +207,18 @@ RFECV: 176 đặc trưng, F1 = 0.669. PCA + RF: tốt nhất 0.531 (k = 10).
 
 ![Explained variance và F1 theo không gian màu](results/image/colorspace_ev_f1.png)
 
-#### Chuẩn hóa
+**Thảo luận.**
+
+| Không gian | EV(50) | F1 LR | F1 k-NN | Nhận định |
+|---|---|---|---|---|
+| Gray | 0.839 (cao nhất) | 0.316 (**−0.19**) | – | Mất sắc độ → **màu là tín hiệu chính** |
+| RGB | ≈ 0.85 | mốc | mốc | Độ sáng trộn vào cả 3 kênh |
+| HSV | 0.771 (thấp nhất) | – | **0.473 (+0.07)** | Hue nhiễu cho PCA nhưng tách màu khỏi độ sáng cho k-NN |
+| LAB / YCrCb | sắc độ 0.92–0.94 | **+0.013** | – | Sắc độ dễ nén; mức tăng nằm trong sai số val |
+
+**Điểm chính:** EV đo khả năng nén, không đo thông tin phân lớp.
+
+#### Chuẩn hóa (một lần chia val)
 
 | Phương pháp | LR F1 | kNN F1 | KS hình dạng (p, R/G/B) |
 |---|---|---|---|
@@ -142,6 +232,17 @@ KS thô (trước vs sau): D ≈ 0.99, p = 0 với cả 4 phương pháp; train 
 
 ![KDE pixel trước và sau chuẩn hóa](results/image/normalization_kde.png)
 
+**Thảo luận.**
+
+| Phương pháp | F1 LR | F1 k-NN | Nhận định |
+|---|---|---|---|
+| Min-Max, Z-score toàn tập | 0.500 | mốc | Cùng dạng $ax+b$ → kết quả giống hệt |
+| **Z-score theo kênh** | 0.502 | +0.006 | Duy nhất đổi tỉ lệ giữa các kênh |
+| Chuẩn hóa theo từng ảnh | **−0.026** | **+0.068** | Xóa độ sáng: hại LR, giúp k-NN |
+
+- KS "thô" luôn bác bỏ ($D \approx 1$, do đổi thang đo) – tầm thường; KS hình dạng p ≈ 0.64–0.75 → không méo phân phối.
+- Train vs test: $D$ = 0.018 (p = 0.002) – có ý nghĩa thống kê nhưng không có ý nghĩa thực tế.
+
 #### Augmentation
 
 | Thước đo | Giá trị |
@@ -153,13 +254,24 @@ KS thô (trước vs sau): D ≈ 0.99, p = 0 với cả 4 phương pháp; train 
 
 ![t-SNE tập gốc và tập augment](results/image/augmentation_tsne.png)
 
-#### [Nâng cao] PCA và phát hiện cạnh
+**Thảo luận.**
 
-| PCA (64 px, 12288 chiều) | 90% | 95% | 99% |
+| Quan sát | Bằng chứng | Giải thích / hệ quả |
+|---|---|---|
+| Giữ phân phối toàn cục | Bộ phân loại hai mẫu 0.515; dịch ≈ 0.80 đơn vị t-SNE | Tạo biến thể lân cận, không tạo ảnh lạ |
+| An toàn cho độ sáng | KS p = 0.98 | – |
+| Tương phản lệch nhẹ | $D$ = 0.074 | Không nên tăng σ nhiễu |
+| Cấu trúc lớp không đổi | Silhouette ≈ −0.02 cả hai | – |
+| LR nhỉnh hơn, k-NN thì không (một lần chia) | LR +0.006 / +0.011; k-NN ×2 −0.019 | Bản sao cùng ảnh chiếm chỗ láng giềng |
+| Lật dọc | – | Không thực tế (trời luôn ở trên), nên bỏ |
+
+#### PCA và phát hiện cạnh
+
+| PCA (toàn bộ 6380 ảnh, 64 px, 12288 chiều) | 90% | 95% | 99% |
 |---|---|---|---|
-| Số thành phần | 164 | 456 | 1435 |
+| Số thành phần | 175 | 518 | 1783 |
 
-Silhouette theo lớp: PCA-2D −0.129, PCA-50D −0.036, t-SNE −0.096.
+Silhouette theo lớp: PCA-2D −0.124, PCA-50D −0.035, t-SNE −0.095.
 
 ![PCA và t-SNE 2D theo lớp](results/image/pca_tsne_2d.png)
 
@@ -176,14 +288,36 @@ LR chỉ trên 6 edge density: F1 = 0.341 (ngẫu nhiên 0.091).
 
 ![Edge density theo lớp](results/image/edge_density_box.png)
 
-#### Tổng hợp ablation và kết quả test
+#### Độ ổn định qua 5 lần chia và kết quả test
 
-![ΔF1 so với baseline của từng kỹ thuật](results/image/ablation_summary.png)
+![ΔF1 so với baseline của từng kỹ thuật (một lần chia)](results/image/ablation_summary.png)
+
+Các bảng trên chỉ dùng một lần chia val. Vì vậy mỗi lựa chọn được chạy lại trên 5 lần chia train/val (seed 0–4), kèm kiểm định t cặp so với baseline:
+
+| Lựa chọn tốt nhất theo trục | LR F1 (TB ± std) | ΔF1 LR | p | ΔF1 k-NN | p |
+|---|---|---|---|---|---|
+| Baseline (32 px, RGB, Min-Max, không aug) | 0.503 ± 0.009 | – | – | – | – |
+| Kích thước 128 px | 0.503 ± 0.011 | −0.000 | 0.95 | +0.002 | 0.45 |
+| Không gian màu HSV | 0.506 ± 0.008 | +0.003 | 0.54 | **+0.062** | **0.004** |
+| Không gian màu LAB | 0.505 ± 0.006 | +0.002 | 0.62 | +0.007 | 0.03 |
+| Z-score theo kênh | 0.499 ± 0.008 | −0.004 | 0.01 | −0.003 | 0.03 |
+| Z-score theo từng ảnh | 0.485 ± 0.003 | **−0.018** | 0.03 | **+0.074** | **< 0.001** |
+| Augmentation ×2 | 0.511 ± 0.011 | +0.008 | 0.12 | −0.011 | 0.16 |
+
+Không lựa chọn nào cải thiện F1 của LR một cách có ý nghĩa (p < 0.05). Pipeline cuối vì thế **giữ các giá trị mặc định** của baseline. Đó là lựa chọn mặc định, không phải cấu hình tối ưu đã được chứng minh. Các lựa chọn 128 px / LAB / aug ×3 trước đây chỉ thắng ở một lần chia và không lặp lại được.
 
 | Test (1276 ảnh) | LR acc | LR F1 | kNN acc | kNN F1 |
 |---|---|---|---|---|
-| Baseline (32 px, RGB, Min-Max, không aug) | 0.512 | 0.495 | 0.428 | 0.388 |
-| **Pipeline cuối** (128 px, LAB, Z-score theo kênh, aug ×3) | **0.532** | **0.514** | **0.460** | **0.428** |
+| Pipeline cuối = baseline (32 px, RGB, Min-Max, không aug) | 0.512 | 0.495 | 0.428 | 0.388 |
+
+**Thảo luận.**
+
+| Kết luận | Bằng chứng |
+|---|---|
+| Các lợi ích ở một lần chia không lặp lại | 128 px / LAB / aug ×3 thắng ở một lần chia nhưng p > 0.1 qua 5 lần chia; test 0.495 vs val 0.503 ± 0.009 |
+| Hai quyết định quan trọng nhất | Giữ màu (bỏ màu −0.19 F1); loại trùng trước khi chia tập |
+| Tiền xử lý tương tác với mô hình | Chuẩn hóa theo ảnh/HSV giúp k-NN có ý nghĩa, nhưng không giúp LR |
+| Tín hiệu phân lớp | Độ sáng/tương phản và kết cấu (η² ≈ 0.6) |
 
 ---
 
@@ -193,7 +327,7 @@ LR chỉ trên 6 edge density: F1 = 0.341 (ngẫu nhiên 0.091).
 
 | Kết luận | Bằng chứng | Hệ quả |
 |---|---|---|
-| Ít quyết định có tác động lớn, phần lớn nằm trong sai số | Ảnh: chỉ Gray (−0.19 F1) vượt xa sai số ±0.016; bảng: 4/5 encoder chênh ≤ 1 std CV | Báo cáo kèm độ lệch chuẩn; không chọn theo chênh lệch nhỏ |
+| Ít quyết định có tác động lớn, phần lớn nằm trong sai số | Ảnh: qua 5 lần chia, không lựa chọn nào tăng F1 của LR có ý nghĩa; chỉ Gray (−0.18) rõ rệt. Bảng: 4/5 encoder chênh ≤ 1 std CV | Báo cáo kèm độ lệch chuẩn; giữ mặc định khi không có ý nghĩa |
 | Làm sạch và chống rò rỉ quan trọng hơn chọn thuật toán | Bỏ `Part 1-2`, `Status`: F1 0.783 → 0.691; Target naive cao giả 0.044 | Mọi bước có fit nằm trong `Pipeline`, fit trên train |
 | Xử lý mất cân bằng thay đổi *ngưỡng*, không thay đổi *xếp hạng* | AUC 0.950–0.971 gần như không đổi, F1-macro 0.593–0.691 | Phải đọc precision/recall/F1, không chỉ AUC |
 
@@ -212,19 +346,20 @@ Với n hàng chục nghìn, gần như mọi kiểm định đều bác bỏ $H
 
 | Kỹ thuật | Tác động lên LR / RF | Tác động lên k-NN | Lý do |
 |---|---|---|---|
-| HSV | +0.001 | **+0.069** | Euclid trong HSV tách màu khỏi độ sáng |
-| Chuẩn hóa từng ảnh | **−0.026** | **+0.068** | Xóa độ sáng: mất tín hiệu với LR, bớt lấn át cấu trúc với k-NN |
-| Augmentation ×2 | +0.006 | −0.019 | Bản sao cùng ảnh chiếm chỗ láng giềng |
+| HSV | +0.003 (p = 0.54) | **+0.062** (p = 0.004) | Euclid trong HSV tách màu khỏi độ sáng |
+| Chuẩn hóa từng ảnh | **−0.018** (p = 0.03) | **+0.074** (p < 0.001) | Xóa độ sáng: mất tín hiệu với LR, bớt lấn át cấu trúc với k-NN |
+| Augmentation ×2 | +0.008 (p = 0.12) | −0.011 (p = 0.16) | Bản sao cùng ảnh chiếm chỗ láng giềng |
 | Scaler affine (bảng) | không đổi với cây | – | Cây bất biến với biến đổi đơn điệu |
 
-Không có "pipeline tốt nhất" tách rời khỏi mô hình.
+Số liệu trên là trung bình 5 lần chia. Không có "pipeline tốt nhất" tách rời khỏi mô hình: nếu dùng k-NN, HSV và chuẩn hóa từng ảnh là cải thiện thật, nhưng với LR thì không.
 
 ### 2.4. Hạn chế và hướng mở rộng
 
 | Hạn chế | Bằng chứng | Hướng mở rộng |
 |---|---|---|
-| Trần của pixel + mô hình tuyến tính | Silhouette âm mọi biểu diễn; F1 ≈ 0.5 | Ghép edge density (F1 riêng 0.341) / HOG với màu; CNN trên `weather_128.npz` |
-| Một lần chia val; CV trên tập con 8000 dòng | Std F1 ≈ 0.02–0.03 | Lặp nhiều seed, k-fold đầy đủ |
+| Trần của pixel + mô hình tuyến tính | Silhouette âm mọi biểu diễn; F1 ≈ 0.5 | Ghép edge density (F1 riêng 0.341) / HOG với màu; CNN trên ảnh độ phân giải cao hơn |
+| Ít lần lặp; CV trên tập con 8000 dòng | Ảnh: 5 lần chia (df = 4), độ mạnh kiểm định thấp; bảng: std F1 ≈ 0.02–0.03 | Tăng số lần lặp / repeated k-fold trên toàn tập |
 | Lớp hiếm có ít mẫu test | `Other Crimes`: 36 mẫu, mỗi mẫu ≈ 2.8 điểm recall | Báo cáo khoảng tin cậy |
 | Thí nghiệm điền khuyết giả định MCAR | Little's test bác bỏ MCAR (χ² = 13747.9) | Mô phỏng MAR theo cơ chế thật |
 | Resize vuông làm méo ảnh | Kích thước gốc 117×91 → 4863×3174 | So sánh center-crop / padding |
+| Nhiễu nhãn giữa `rime` / `glaze` / `frost` | Các lớp này nhầm lẫn nhiều nhất | Gán nhãn lại hoặc gộp lớp |
