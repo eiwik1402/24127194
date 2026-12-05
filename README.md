@@ -13,7 +13,7 @@
 - **Phần (a) – dữ liệu bảng (CrimeCast):** kiểm định phân phối, tương quan, giá trị thiếu (Little's MCAR), điền khuyết, ngoại lai, chuẩn hóa, mã hóa, chọn đặc trưng, mất cân bằng lớp.
 - **Phần (b) – dữ liệu ảnh (Weather):** phân phối pixel, mất cân bằng lớp, ảnh trùng (pHash), độ sáng/tương phản, resize (SSIM/PSNR), không gian màu, chuẩn hóa, augmentation, PCA, phát hiện cạnh, ablation study.
 
-Toàn bộ nội dung được trình bày dưới dạng **Jupyter Book**: https://eiwik1402.github.io/preprocessing/
+Toàn bộ nội dung được trình bày dưới dạng **Jupyter Book**: https://eiwik1402.github.io/24127194/
 
 | Thành phần | Nội dung |
 |---|---|
