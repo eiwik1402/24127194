@@ -10,16 +10,16 @@
 
 Đồ án cá nhân môn **Khai thác dữ liệu và ứng dụng (CSC14004)**. Đồ án gồm phân tích khám phá (EDA), thiết kế pipeline tiền xử lý và đánh giá định lượng tác động của từng kỹ thuật trên hai loại dữ liệu:
 
-- **Phần (a) – dữ liệu bảng (CrimeCast):** kiểm định phân phối, tương quan, giá trị thiếu (Little's MCAR), điền khuyết, ngoại lai, chuẩn hóa, mã hóa, chọn đặc trưng, mất cân bằng lớp.
-- **Phần (b) – dữ liệu ảnh (Weather):** phân phối pixel, mất cân bằng lớp, ảnh trùng (pHash), độ sáng/tương phản, resize (SSIM/PSNR), không gian màu, chuẩn hóa, augmentation, PCA, phát hiện cạnh, ablation study.
+- **Chương 1 – dữ liệu bảng (CrimeCast):** kiểm định phân phối, tương quan, giá trị thiếu (Little's MCAR), điền khuyết, ngoại lai, chuẩn hóa, mã hóa, chọn đặc trưng, mất cân bằng lớp.
+- **Chương 2 – dữ liệu ảnh (Weather):** phân phối pixel, mất cân bằng lớp, ảnh trùng (pHash), độ sáng/tương phản, resize (SSIM/PSNR), không gian màu, chuẩn hóa, augmentation, PCA, phát hiện cạnh, ablation study.
 
 Toàn bộ nội dung được trình bày dưới dạng **Jupyter Book**: https://eiwik1402.github.io/24127194/
 
 | Thành phần | Nội dung |
 |---|---|
-| `book/01_EDA_tabular.ipynb`, `book/02_preprocessing_tabular.ipynb` | Phần (a): EDA và tiền xử lý |
-| `book/03_EDA_image.ipynb`, `book/04_preprocessing_image.ipynb` | Phần (b): EDA và tiền xử lý |
-| `book/report.md` | Báo cáo: phân tích so sánh và thảo luận |
+| `book/01_EDA_tabular.ipynb`, `book/02_preprocessing_tabular.ipynb` | Chương 1: EDA và tiền xử lý |
+| `book/03_EDA_image.ipynb`, `book/04_preprocessing_image.ipynb` | Chương 2: EDA và tiền xử lý |
+| `book/report.md` | Chương 3: báo cáo (phân tích so sánh và thảo luận) |
 | `book/results/` | Hình do các notebook sinh ra |
 | `data/processed/` | Dữ liệu sau tiền xử lý và tóm tắt pipeline (`pipeline_summary.json`) |
 

@@ -1,4 +1,4 @@
-# Báo cáo: Phân tích so sánh và Thảo luận
+# Chương 3 – Báo cáo
 
 Chi tiết cài đặt, kiểm định và nhận xét từng bước nằm trong 4 notebook. Báo cáo này chỉ đặt các kỹ thuật cạnh nhau để so sánh, rồi thảo luận các kết luận xuyên suốt. Mọi con số lấy từ đầu ra của notebook (tên biến trong ngoặc `...`); mức ý nghĩa $\alpha = 0.05$.
 
@@ -13,9 +13,9 @@ Chi tiết cài đặt, kiểm định và nhận xét từng bước nằm tron
 
 ---
 
-## Chương 1. Phân tích so sánh
+## 3.1. Phân tích so sánh
 
-### 1.1. Dữ liệu bảng – CrimeCast
+### 3.1.1. Dữ liệu bảng – CrimeCast
 
 #### Điền khuyết (10% MCAR nhân tạo, 3 hạt giống)
 
@@ -172,7 +172,7 @@ class_weight phù hợp khi mô hình hỗ trợ trọng số lớp, vì không 
 - Khi còn `Part 1-2`, `Status`: F1 = 0.783; giảm ~0.09 là phần đến từ rò rỉ.
 - **Không lấy mẫu lại trước khi chia tập**: (1) mẫu SMOTE rò sang tập kiểm tra; (2) tập kiểm tra phải giữ phân phối thực; (3) RUS làm tập kiểm tra mất lớp đa số. Vì vậy bộ lấy mẫu lại đặt trong `imblearn.Pipeline`.
 
-### 1.2. Dữ liệu ảnh – Weather
+### 3.1.2. Dữ liệu ảnh – Weather
 
 #### Kích thước ảnh (một lần chia tập xác thực)
 
@@ -323,9 +323,9 @@ Với Weather và bộ phân loại PCA + LR, cấu hình mốc cơ sở (32 px,
 
 ---
 
-## Chương 2. Thảo luận
+## 3.2. Thảo luận
 
-### 2.1. Kỹ thuật nào thật sự tạo khác biệt?
+### 3.2.1. Kỹ thuật nào thật sự tạo khác biệt?
 
 | Kết luận | Bằng chứng | Hệ quả |
 |---|---|---|
@@ -333,7 +333,7 @@ Với Weather và bộ phân loại PCA + LR, cấu hình mốc cơ sở (32 px,
 | Làm sạch và chống rò rỉ quan trọng hơn chọn thuật toán | Bỏ `Part 1-2`, `Status`: F1 từ 0.783 xuống 0.691; Target ngây thơ cao giả 0.044 | Mọi bước có khớp nằm trong `Pipeline`, khớp trên tập huấn luyện |
 | Xử lý mất cân bằng thay đổi *ngưỡng*, không thay đổi *xếp hạng* | AUC 0.950–0.971 gần như không đổi, F1-macro 0.593–0.691 | Phải đọc precision/recall/F1, không chỉ AUC |
 
-### 2.2. Giá trị p với cỡ mẫu lớn và cỡ hiệu ứng
+### 3.2.2. Giá trị p với cỡ mẫu lớn và cỡ hiệu ứng
 
 | Trường hợp | Giá trị p | Cỡ hiệu ứng | Diễn giải |
 |---|---|---|---|
@@ -344,7 +344,7 @@ Với Weather và bộ phân loại PCA + LR, cấu hình mốc cơ sở (32 px,
 
 Với n hàng chục nghìn, gần như mọi kiểm định đều bác bỏ $H_0$; quyết định dựa trên D, η², tỉ lệ và F1.
 
-### 2.3. Tiền xử lý tương tác với mô hình
+### 3.2.3. Tiền xử lý tương tác với mô hình
 
 | Kỹ thuật | Tác động lên LR / RF | Tác động lên k-NN | Lý do |
 |---|---|---|---|
@@ -355,7 +355,7 @@ Với n hàng chục nghìn, gần như mọi kiểm định đều bác bỏ $H
 
 Số liệu trên là trung bình 5 lần chia. Không có "quy trình tốt nhất" tách rời khỏi mô hình: nếu dùng k-NN, HSV và chuẩn hóa từng ảnh là cải thiện thật, nhưng với LR thì không.
 
-### 2.4. Hạn chế và hướng mở rộng
+### 3.2.4. Hạn chế và hướng mở rộng
 
 | Hạn chế | Bằng chứng | Hướng mở rộng |
 |---|---|---|

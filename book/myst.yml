@@ -13,11 +13,11 @@ project:
   # (ảnh 627 MB và token Kaggle không có trên máy build).
   toc:
     - file: index.md
-    - title: Phần (a) – Dữ liệu bảng
+    - title: Chương 1 – Dữ liệu bảng
       children:
         - file: 01_EDA_tabular.ipynb
         - file: 02_preprocessing_tabular.ipynb
-    - title: Phần (b) – Dữ liệu ảnh số
+    - title: Chương 2 – Dữ liệu ảnh số
       children:
         - file: 03_EDA_image.ipynb
         - file: 04_preprocessing_image.ipynb

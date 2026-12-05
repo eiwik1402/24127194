@@ -4,11 +4,11 @@ Cuốn sách này trình bày đồ án Tiền xử lý dữ liệu (CSC14004). 
 
 1. **EDA:** phân tích thống kê để hiểu dữ liệu và rút ra các quyết định tiền xử lý.
 2. **Tiền xử lý:** cài đặt nhiều kỹ thuật cho mỗi bước, đo tác động bằng số liệu và chọn cấu hình.
-3. **Báo cáo:** đặt các kỹ thuật cạnh nhau để so sánh và thảo luận ([Báo cáo](report.md)).
+3. **Báo cáo:** đặt các kỹ thuật cạnh nhau để so sánh và thảo luận ([Chương 3](report.md)).
 
 Mỗi kỹ thuật trong notebook có lý thuyết (markdown), cài đặt (ô mã), kết quả lưu trong biến Python và nhận xét. Hạt giống ngẫu nhiên cố định là `RANDOM_STATE = 42`, mức ý nghĩa là $\alpha = 0.05$. Chạy các notebook theo thứ tự từ 01 đến 04 sẽ tái tạo toàn bộ hình và dữ liệu đã xử lý.
 
-## Phần (a) – Dữ liệu bảng: CrimeCast
+## Chương 1 – Dữ liệu bảng: CrimeCast
 
 **Dữ liệu.** [CrimeCast](https://www.kaggle.com/competitions/crime-cast-forecasting-crime-categories) gồm 20000 bản ghi, 22 thuộc tính (9 số, 13 phân loại/chuỗi) mô tả các vụ phạm tội ở Los Angeles. Nhãn là `Crime_Category` (6 lớp, tỉ lệ lớp lớn nhất / nhỏ nhất ≈ 65). Tập dữ liệu thỏa yêu cầu của đề: ≥ 10 thuộc tính, ≥ 10000 bản ghi, có cả thuộc tính số lẫn phân loại, và nhiều cột thiếu trên 5%.
 
@@ -21,7 +21,7 @@ Mỗi kỹ thuật trong notebook có lý thuyết (markdown), cài đặt (ô m
 - **So sánh:** mọi phân tích so sánh chạy trên tập huấn luyện, bằng CV 5-fold; bước chọn đặc trưng được đặt bên trong từng fold.
 - **Tập kiểm tra:** tập kiểm tra (4000 dòng) chỉ dùng một lần ở cuối. Vì vậy số liệu ở notebook 02 khác đôi chút so với thống kê trên toàn bộ 20000 dòng ở notebook 01.
 
-## Phần (b) – Dữ liệu ảnh: Weather
+## Chương 2 – Dữ liệu ảnh: Weather
 
 **Dữ liệu.** [Weather Dataset](https://www.kaggle.com/datasets/jehanbhathena/weather-dataset) gồm 6862 ảnh, 11 lớp thời tiết (tỉ lệ mất cân bằng = 5), không có ảnh lỗi. Kích thước ảnh rất khác nhau, từ 117×91 đến 4863×3174 (trung vị 400×280). Về chế độ màu: 6688 ảnh RGB, 88 ảnh xám (`L`), 84 ảnh `RGBA` và 2 ảnh `P`.
 
