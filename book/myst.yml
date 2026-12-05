@@ -1,7 +1,7 @@
 # Cấu hình Jupyter Book 2 (mystmd). Build: `cd book && jupyter-book build --html`
 version: 1
 project:
-  title: Tiền xử lý dữ liệu – CrimeCast & Weather
+  title: Tiền xử lý dữ liệu – CrimeCast & Weather Recognition
   description: Đồ án Tiền xử lý dữ liệu (CSC14004) – EDA, pipeline tiền xử lý và đánh giá định lượng cho dữ liệu bảng và dữ liệu ảnh.
   authors:
     - name:
@@ -17,7 +17,7 @@ project:
       children:
         - file: 01_EDA_tabular.ipynb
         - file: 02_preprocessing_tabular.ipynb
-    - title: Phần (b) – Dữ liệu ảnh
+    - title: Phần (b) – Dữ liệu ảnh số
       children:
         - file: 03_EDA_image.ipynb
         - file: 04_preprocessing_image.ipynb

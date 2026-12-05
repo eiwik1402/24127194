@@ -81,7 +81,7 @@ Hoặc mở từng notebook và chọn *Run All*. Mọi bước ngẫu nhiên d�
 
 Các file `.npz` (gồm cache `cache_rgb128.npz`) không đưa lên git vì quá lớn; chạy lại notebook là tạo lại được.
 
-### 5.3. Build và xuất bản book
+### Build và xuất bản book
 
 Khi build, notebook **không** chạy lại: book hiển thị output đã lưu trong `.ipynb`.
 
