@@ -31,13 +31,13 @@
     "99%": 1783
   },
   "test_results": {
-    "Baseline (32px, RGB, MinMax, không aug)": {
+    "Mốc cơ sở (32px, RGB, MinMax, không tăng cường)": {
       "LR_acc": 0.5118,
       "LR_F1": 0.4953,
       "kNN_acc": 0.4279,
       "kNN_F1": 0.3877
     },
-    "Pipeline cuối": {
+    "Quy trình cuối": {
       "LR_acc": 0.5118,
       "LR_F1": 0.4952,
       "kNN_acc": 0.4279,
