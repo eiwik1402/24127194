@@ -12,6 +12,7 @@ venv/
 
 # Dữ liệu sinh ra, tái tạo được bằng notebook (vượt 100 MB)
 data/**/*.npz
+!data/processed/images/weather_32.npz
 data/raw/_download/
 
 # Output build book
