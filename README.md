@@ -41,7 +41,7 @@ Toàn bộ nội dung được trình bày dưới dạng **Jupyter Book**: http
 
 | Tập dữ liệu | Nguồn | Vị trí trong repo |
 |---|---|---|
-| CrimeCast: Forecasting Crime Categories | https://www.kaggle.com/competitions/crime-cast-forecasting-crime-categories | `data/raw/tabular/CrimeCast.csv` (có sẵn) |
+| CrimeCast: Forecasting Crime Categories (tập train)| https://www.kaggle.com/competitions/crime-cast-forecasting-crime-categories | `data/raw/tabular/CrimeCast.csv` (có sẵn) |
 | Weather Dataset | https://www.kaggle.com/datasets/jehanbhathena/weather-dataset | `data/raw/images/<lớp>/*.jpg` (~627 MB, không đưa lên git) |
 
 Ảnh được notebook 03 **tự tải** qua Kaggle API nếu chưa có. Cần API token: Kaggle → Settings → *Create New Token*, đặt `kaggle.json` vào `~/.kaggle/` (Windows: `C:\Users\<tên>\.kaggle\`), hoặc đặt biến môi trường `KAGGLE_USERNAME`, `KAGGLE_KEY`. Cũng có thể tải thủ công từ link trên rồi giải nén vào `data/raw/images/`.
